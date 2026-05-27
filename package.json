@@ -1,0 +1,10 @@
+{
+  "name": "visitor-management-system-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install-frontend": "cd frontend && npm install",
+    "build-frontend": "cd frontend && npm run build",
+    "start-frontend": "cd frontend && npm start"
+  }
+}

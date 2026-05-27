@@ -11,3 +11,4 @@ reportlab
 pandas
 cryptography
 Werkzeug
+gunicorn

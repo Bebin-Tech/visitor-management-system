@@ -1,0 +1,27 @@
+services:
+  # Frontend Static Site
+  - type: web
+    name: visitor-management-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          name: visitor-management-backend
+          type: web
+          property: host
+
+  # Backend Python API
+  - type: web
+    name: visitor-management-backend
+    env: python
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Set this in Render Dashboard
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
