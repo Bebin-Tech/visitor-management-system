@@ -1,0 +1,21 @@
+# Web (Frontend)
+frontend/node_modules/
+frontend/build/
+frontend/.env
+frontend/.env.local
+
+# Python (Backend)
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/uploads/photos/*
+backend/uploads/qrcodes/*
+!backend/uploads/photos/.gitkeep
+!backend/uploads/qrcodes/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.DS_Store
