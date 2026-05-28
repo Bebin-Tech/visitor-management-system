@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "cd frontend && npm start",
+    "start": "npx serve -s frontend/build",
     "build": "cd frontend && npm install && npm run build",
     "test": "cd frontend && npm test"
   }
