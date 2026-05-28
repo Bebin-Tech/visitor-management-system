@@ -15,18 +15,20 @@ const MobileRedirect = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile) {
-      // Try to open the mobile app using a custom URL scheme (e.g., shkvms://)
-      // This works even if Universal Links are still being verified
-      const appUrl = `shkvms://${location.pathname.substring(1)}`;
-      const timeout = setTimeout(() => {
-        // Fallback if app doesn't open
-        console.log("App not detected, continuing on web.");
-      }, 2500);
+    // 1. Skip redirect if already on login page to allow web login
+    if (location.pathname === '/login') return;
 
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    // 2. Only attempt redirect once per session to avoid annoying the user
+    const hasAttempted = sessionStorage.getItem('appRedirectAttempted');
+
+    if (isMobile && !hasAttempted) {
+      sessionStorage.setItem('appRedirectAttempted', 'true');
+      const appUrl = `shkvms://${location.pathname.substring(1)}`;
+
+      // Attempt to open the mobile app
       window.location.href = appUrl;
-      return () => clearTimeout(timeout);
     }
   }, [location]);
 

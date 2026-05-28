@@ -15,7 +15,9 @@ const Login = () => {
             login(data);
             navigate('/');
         } catch (error) {
-            console.error("Invalid Credentials");
+            console.error("Login error:", error);
+            const errorMsg = error.response?.data?.msg || "Login failed. Please check your connection or credentials.";
+            alert(errorMsg);
         }
     };
 
