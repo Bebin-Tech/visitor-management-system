@@ -3,6 +3,8 @@ import axios from 'axios';
 // Use Environment Variable for API URL, fallback to localhost for development
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
+console.log("System pointing to API at:", API_URL);
+
 const api = axios.create({
     baseURL: API_URL,
 });

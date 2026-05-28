@@ -29,6 +29,27 @@ def create_app():
 
     with app.app_context():
         db.create_all()
+
+        # Seed default Roles and Admin User for SQLite
+        from models.models import Role, User
+        if not Role.query.first():
+            admin_role = Role(name='Admin')
+            db.session.add(admin_role)
+            db.session.add(Role(name='Receptionist'))
+            db.session.add(Role(name='Security'))
+            db.session.commit()
+
+            if not User.query.filter_by(username='admin').first():
+                from werkzeug.security import generate_password_hash
+                admin_user = User(
+                    username='admin',
+                    email='admin@example.com',
+                    password=generate_password_hash('admin123'),
+                    role_id=admin_role.id
+                )
+                db.session.add(admin_user)
+                db.session.commit()
+
         # Ensure upload directories exist
         os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'photos'), exist_ok=True)
         os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'qrcodes'), exist_ok=True)
