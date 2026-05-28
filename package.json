@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "npm start --prefix frontend",
+    "start": "npx serve -s frontend/build",
     "build": "npm install --prefix frontend && CI=false npm run build --prefix frontend"
   }
 }
