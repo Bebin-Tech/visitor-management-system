@@ -16,8 +16,13 @@ const Login = () => {
             navigate('/');
         } catch (error) {
             console.error("Login error:", error);
-            const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
-            const errorMsg = error.response?.data?.msg || `Connection Failed. The app is trying to reach the database at: ${apiUrl}. If this says 'localhost', it will NOT work on mobile.`;
+            // Dynamic check of the URL being used
+            const currentApiUrl = process.env.REACT_APP_API_URL || "NOT SET (Localhost fallback)";
+            const errorMsg = `Connection Failed.
+
+Using API URL: ${currentApiUrl}
+
+If this says 'NOT SET', you must add REACT_APP_API_URL to Render Environment Variables and redeploy.`;
             alert(errorMsg);
         }
     };
