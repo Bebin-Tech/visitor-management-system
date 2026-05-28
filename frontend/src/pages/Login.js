@@ -16,7 +16,8 @@ const Login = () => {
             navigate('/');
         } catch (error) {
             console.error("Login error:", error);
-            const errorMsg = error.response?.data?.msg || "Login failed. Please check your connection or credentials.";
+            const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+            const errorMsg = error.response?.data?.msg || `Connection Failed. The app is trying to reach the database at: ${apiUrl}. If this says 'localhost', it will NOT work on mobile.`;
             alert(errorMsg);
         }
     };
