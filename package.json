@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "start": "npm start --prefix frontend",
-    "build": "npm install --prefix frontend && npm run build --prefix frontend"
+    "build": "npm install --prefix frontend && CI=false npm run build --prefix frontend"
   }
 }

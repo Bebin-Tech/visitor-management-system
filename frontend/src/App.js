@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -10,6 +10,28 @@ import QRScanner from './pages/QRScanner';
 import UserManagement from './pages/UserManagement';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
+
+const MobileRedirect = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      // Try to open the mobile app using a custom URL scheme (e.g., shkvms://)
+      // This works even if Universal Links are still being verified
+      const appUrl = `shkvms://${location.pathname.substring(1)}`;
+      const timeout = setTimeout(() => {
+        // Fallback if app doesn't open
+        console.log("App not detected, continuing on web.");
+      }, 2500);
+
+      window.location.href = appUrl;
+      return () => clearTimeout(timeout);
+    }
+  }, [location]);
+
+  return null;
+};
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = React.useContext(AuthContext);
@@ -31,6 +53,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <MobileRedirect />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
