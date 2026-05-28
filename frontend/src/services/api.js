@@ -1,10 +1,10 @@
 import axios from 'axios';
 
 // The Production Backend URL provided by the user
-const PROD_API_URL = 'https://visitor-management-system-1-17rd.onrender.com/api';
+const BACKEND_URL = 'https://visitor-management-system-backend.onrender.com'; // Placeholder - replace with actual if known
 
-// Use Environment Variable if set, otherwise use the Production URL, fallback to localhost for local dev
-const API_URL = process.env.REACT_APP_API_URL || PROD_API_URL || 'http://localhost:5000/api';
+// Use Environment Variable if set, otherwise use the Backend URL, fallback to localhost for local dev
+const API_URL = (process.env.REACT_APP_API_URL || BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api';
 
 console.log("System pointing to API at:", API_URL);
 
