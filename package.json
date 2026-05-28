@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "install-frontend": "cd frontend && npm install",
-    "build-frontend": "cd frontend && npm run build",
-    "start-frontend": "cd frontend && npm start"
+    "start": "cd frontend && npm start",
+    "build": "cd frontend && npm install && npm run build",
+    "test": "cd frontend && npm test"
   }
 }
