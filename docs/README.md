@@ -48,7 +48,3 @@ A production-level web application to manage visitors in organizations, apartmen
    ```bash
    npm start
    ```
-
-## Default Credentials
-- **Username**: admin
-- **Password**: admin123
