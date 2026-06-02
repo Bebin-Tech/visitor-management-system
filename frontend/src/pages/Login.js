@@ -16,13 +16,13 @@ const Login = () => {
             navigate('/');
         } catch (error) {
             console.error("Login error:", error);
-            // Dynamic check of the URL being used
-            const currentApiUrl = process.env.REACT_APP_API_URL || "NOT SET (Localhost fallback)";
+            // Get the actual baseURL being used by the api service
+            const actualApiUrl = error.config?.baseURL || "Unknown";
             const errorMsg = `Connection Failed.
 
-Using API URL: ${currentApiUrl}
+The app is trying to reach the database at: ${actualApiUrl}
 
-If this says 'NOT SET', you must add REACT_APP_API_URL to Render Environment Variables and redeploy.`;
+If this URL is wrong, you must update the REACT_APP_API_URL in Render and redeploy with 'Clear Build Cache'.`;
             alert(errorMsg);
         }
     };

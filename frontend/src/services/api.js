@@ -1,11 +1,15 @@
 import axios from 'axios';
 
-// The Production Backend URL provided by the user
-const BACKEND_URL = 'https://visitor-management-system-backend.onrender.com'; // Placeholder - replace with actual if known
+// The actual link to your Python server on Render
+const BACKEND_URL = 'https://visitor-management-system-1-17rd.onrender.com';
 
-// Use Environment Variable if set, otherwise use the Backend URL, fallback to localhost for local dev
-const API_URL = (process.env.REACT_APP_API_URL || BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '') + '/api';
+// Clean the URL and ensure it ends with /api
+const getApiUrl = () => {
+    const base = process.env.REACT_APP_API_URL || BACKEND_URL || 'http://localhost:5000';
+    return base.replace(/\/$/, '') + '/api';
+};
 
+const API_URL = getApiUrl();
 console.log("System pointing to API at:", API_URL);
 
 const api = axios.create({
