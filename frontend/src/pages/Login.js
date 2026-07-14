@@ -83,6 +83,22 @@ If this URL is wrong, you must update the REACT_APP_API_URL in Render and redepl
                         <button className="w-full bg-[#1a237e] text-white py-4 rounded-xl hover:bg-[#121858] transition-all font-bold shadow-lg uppercase tracking-widest text-sm mt-4">
                             SIGN IN
                         </button>
+
+                        <button
+                            type="button"
+                            onClick={async () => {
+                                try {
+                                    const response = await fetch(process.env.REACT_APP_API_URL || 'https://shk-vms-backend.onrender.com/api/auth/roles');
+                                    if (response.ok) alert("Connection Successful! Your backend is online.");
+                                    else alert("Backend found, but it returned an error. Status: " + response.status);
+                                } catch (e) {
+                                    alert("Connection Failed! The backend is not responding at this URL.");
+                                }
+                            }}
+                            className="w-full mt-2 text-[10px] font-bold text-gray-400 hover:text-indigo-600 transition-colors uppercase tracking-widest"
+                        >
+                            🔍 Test Server Connection
+                        </button>
                     </form>
 
                     <div className="mt-12 text-[#1a237e] text-xs font-bold tracking-widest opacity-60">
