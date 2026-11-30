@@ -1,4 +1,4 @@
-# Visitor Management System (VMS)
+# Visitor Management System (VMS).
 
 A production-level web application to manage visitors in organizations, apartments, or offices.
 
